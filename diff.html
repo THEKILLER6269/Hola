@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sistema comprometido</title>
+
+<style>
+body{
+background:black;
+color:#00ff00;
+font-family:monospace;
+text-align:center;
+margin-top:80px;
+}
+#contador{
+font-size:40px;
+color:red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ACCESO REMOTO DETECTADO...</h1>
+<p>Extrayendo información...</p>
+<p>Bloqueo en:</p>
+
+<div id="contador">10</div>
+
+<script>
+
+let tiempo = 30;
+let contador = document.getElementById("contador");
+
+// Vibración (solo si el navegador lo permite)
+if (navigator.vibrate) {
+    navigator.vibrate([500, 300, 500, 300, 1000]);
+}
+
+// Cuenta regresiva
+let intervalo = setInterval(function(){
+    tiempo--;
+    contador.innerHTML = tiempo;
+
+    if(tiempo <= 0){
+        clearInterval(intervalo);
+        document.body.innerHTML = `
+        <h1 style="color:red;"> ¡NOOB TE LA CREISTE! </h1>
+        <p>Tu teléfono está completamente seguro... o no?.</p>
+        <p style="color:white;margin-top:40px;">
+        — Broma creada por ERIC/KILL 😎
+        </p>
+        `;
+    }
+
+},1000);
+
+</script>
+
+</body>
+</html>
